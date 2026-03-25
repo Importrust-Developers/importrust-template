@@ -1,28 +1,33 @@
-import { useMemo, useCallback, useState, useEffect } from 'react';
+import React, { useMemo, useCallback, useState, useEffect } from 'react';
 import { Avatar, Popover, Segmented, Menu } from 'antd';
 import messageApi from '../../utils/messageApi';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PiHouse } from 'react-icons/pi';
-import { FiUser, FiMail, FiCopy, FiLogOut, FiDollarSign, FiTool } from 'react-icons/fi';
+import { FiUser, FiMail, FiCopy, FiLogOut, FiSettings, FiTool } from 'react-icons/fi';
+import { TbChartBar } from 'react-icons/tb';
 import Cookies from 'js-cookie';
 import { temAcesso } from '../constants/permissoes';
 import logoIcon from '../../assets/logo-icon-branco-2.svg';
 
-// ─── Secções da barra de ícones ───
+// ─── Secções ───
 // Adiciona as tuas secções aqui
 const SECTIONS = [
-    { key: 'ferramentas', icon: <FiTool size={20} />, label: 'Ferramentas' },
+    { key: 'ferramentas', icon: <FiTool size={18} />, label: 'Ferramentas' },
 ];
 
-// ─── Mapa de rotas → secção (para auto-selecção) ───
+const ADMIN_SECTION = { key: 'config', icon: <FiSettings size={18} />, label: 'Config' };
+
+// ─── Mapa de rotas → secção ───
 const ROUTE_TO_SECTION = {
-    '/': null,
+    // Adiciona aqui as rotas directas
+    // '/utilizadores': 'config',
 };
 
 const SidebarV2 = ({ dataUser, onWidthChange }) => {
     const { t } = useTranslation();
     const location = useLocation();
+    const navigate = useNavigate();
 
     const [activeSection, setActiveSection] = useState(null);
 
@@ -30,25 +35,28 @@ const SidebarV2 = ({ dataUser, onWidthChange }) => {
     const userId = dataUser?.userData?.ID;
     const role = dataUser.role;
 
+    const formatPath = useCallback((text) =>
+        text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '-'),
+    []);
+
     // ─── Auto-detect secção activa pela rota ───
     useEffect(() => {
         const path = location.pathname;
 
-        if (ROUTE_TO_SECTION[path] !== undefined) {
-            setActiveSection(ROUTE_TO_SECTION[path]);
-            return;
-        }
+        // Painel (home) — sem secção activa
+        if (path === '/') { setActiveSection(null); return; }
+
+        if (ROUTE_TO_SECTION[path]) { setActiveSection(ROUTE_TO_SECTION[path]); return; }
 
         // Simuladores paths
-        if (['/simulador-poupanca'].some(p => path.startsWith(p))) {
-            setActiveSection('ferramentas');
-            return;
-        }
-    }, [location.pathname]);
+        if (['/simulador-poupanca'].some(p => path.startsWith(p))) { setActiveSection('ferramentas'); return; }
+
+        // Adiciona mais detecções aqui conforme criares novas páginas
+    }, [location.pathname, formatPath, t]);
 
     // Notify parent about width changes
     useEffect(() => {
-        const width = activeSection ? 284 : 64;
+        const width = activeSection ? 264 : 48;
         onWidthChange?.(width);
     }, [activeSection, onWidthChange]);
 
@@ -72,7 +80,6 @@ const SidebarV2 = ({ dataUser, onWidthChange }) => {
             .catch(() => messageApi.error(t("partilhar_form.erro_copiar")));
     }, [userData?.referral_code, t]);
 
-    // Idiomas
     const paisesDisponiveis = userData?.pais || [];
     const currentLanguage = dataUser.language || 'pt';
     const handleLanguageChange = useCallback((lang) => {
@@ -108,15 +115,6 @@ const SidebarV2 = ({ dataUser, onWidthChange }) => {
     ), [handleShareContact, handleLogout, handleLanguageChange, t, userData, userId, paisesDisponiveis, currentLanguage]);
 
     // ─── Conteúdo de cada secção ───
-    const buildSectionContent = () => {
-        if (!activeSection) return null;
-
-        switch (activeSection) {
-            case 'ferramentas': return buildFerramentas();
-            default: return null;
-        }
-    };
-
     const isActive = (path) => location.pathname === path;
 
     const MenuItem = ({ to, icon, label, badge, external }) => {
@@ -136,94 +134,114 @@ const SidebarV2 = ({ dataUser, onWidthChange }) => {
         <div className="sb2-group-title">{title}</div>
     );
 
-    // ─── Itens fixos (sempre visíveis no topo do painel) ───
-    const FixedItems = () => (
-        <>
-            <MenuItem to="/" icon={<PiHouse size={16} />} label={t('menu.painel')} />
-            {/* Adiciona aqui os itens fixos que queres sempre visíveis */}
-        </>
-    );
-
     // ─── FERRAMENTAS ───
-    // Adiciona as tuas páginas aqui nos menus
+    // Adiciona as tuas páginas aqui
     const buildFerramentas = () => (
         <>
             {temAcesso(role, 'simuladores') && (
                 <>
                     <SectionTitle title="SIMULADORES" />
-                    <MenuItem to="/simulador-poupanca" icon={<FiDollarSign size={16} />} label={t('simulador_poupanca.titulo')} />
+                    <MenuItem to="/simulador-poupanca" icon={<span style={{ fontSize: 16, lineHeight: 1, fontWeight: 600 }}>€</span>} label={t('simulador_poupanca.titulo')} />
                     {/* Adiciona mais simuladores aqui */}
                 </>
             )}
         </>
     );
 
+    // ─── CONFIG ───
+    const buildConfig = () => (
+        <>
+            {temAcesso(role, 'admin') && (
+                <>
+                    <SectionTitle title="ADMIN" />
+                    {/* Adiciona itens de admin aqui */}
+                </>
+            )}
+        </>
+    );
+
+    const buildSectionContent = () => {
+        switch (activeSection) {
+            case 'ferramentas': return buildFerramentas();
+            case 'config': return buildConfig();
+            default: return null;
+        }
+    };
+
     // ─── Filtrar secções visíveis ───
     const visibleSections = useMemo(() => {
         return SECTIONS.filter(s => {
-            if (s.key === 'ferramentas') return temAcesso(role, 'simuladores');
+            if (s.key === 'ferramentas') return temAcesso(role, 'simuladores') || temAcesso(role, 'utilitarios');
             return true;
         });
     }, [role]);
+
+    const showAdmin = temAcesso(role, 'admin');
 
     return (
         <>
             <style>{sidebarStyles}</style>
             <div className="sb2-container">
-                {/* ─── BARRA DE ÍCONES (esquerda) ─── */}
+                {/* ─── RAIL ─── */}
                 <div className="sb2-rail">
-                    {/* Logo */}
                     <Link to="/" className="sb2-logo">
-                        <img src={logoIcon} alt="Logo" className="w-7 h-8 object-contain" />
+                        <img src={logoIcon} alt="Logo" className="w-6 h-7 object-contain" />
                     </Link>
 
-                    {/* Secções principais */}
                     <div className="sb2-rail-sections">
+                        {/* Painel - ícone fixo, navega direto */}
+                        <Link to="/" className="no-underline">
+                            <button
+                                className={`sb2-rail-btn ${location.pathname === '/' && !activeSection ? 'sb2-rail-btn-active' : ''}`}
+                                onClick={() => setActiveSection(null)}
+                            >
+                                <PiHouse size={18} />
+                            </button>
+                        </Link>
+
+                        <div className="sb2-rail-divider" />
+
                         {visibleSections.map(section => (
                             <button
                                 key={section.key}
                                 className={`sb2-rail-btn ${activeSection === section.key ? 'sb2-rail-btn-active' : ''}`}
                                 onClick={() => handleSectionClick(section.key)}
-                                title={section.label}
                             >
                                 {section.icon}
-                                <span className="sb2-rail-label">{section.label}</span>
                             </button>
                         ))}
                     </div>
 
-                    {/* Bottom: Perfil */}
                     <div className="sb2-rail-bottom">
+                        {showAdmin && (
+                                <button
+                                    className={`sb2-rail-btn ${activeSection === 'config' ? 'sb2-rail-btn-active' : ''}`}
+                                    onClick={() => handleSectionClick('config')}
+                                >
+                                    {ADMIN_SECTION.icon}
+                                </button>
+                        )}
                         <Popover placement="rightBottom" content={menuContent} trigger="click" overlayClassName="popover-perfil">
-                            <button className="sb2-rail-btn sb2-rail-avatar" title={userData?.display_name}>
-                                <Avatar size={32} src={userData?.foto_perfil} className="bg-white/10" />
-                                <span className="sb2-rail-label">{userData?.display_name?.split(' ')[0] || 'PM'}</span>
+                            <button className="sb2-rail-btn sb2-rail-avatar">
+                                <Avatar size={28} src={userData?.foto_perfil} className="bg-white/10" />
                             </button>
                         </Popover>
                     </div>
                 </div>
 
-                {/* ─── PAINEL EXPANDIDO (direita) ─── */}
+                {/* ─── PAINEL ─── */}
                 <div className={`sb2-panel ${activeSection ? 'sb2-panel-open' : ''}`}>
                     <div className="sb2-panel-inner">
-                        {/* Fixed items (always on top) */}
-                        <div className="sb2-panel-fixed">
-                            <FixedItems />
-                        </div>
-
-                        {/* Section header */}
                         <div className="sb2-panel-header">
-                            <span className="text-white/80 text-[13px] font-semibold">
-                                {SECTIONS.find(s => s.key === activeSection)?.label || ''}
+                            <span className="sb2-panel-title">
+                                {[...SECTIONS, ADMIN_SECTION].find(s => s.key === activeSection)?.label || ''}
                             </span>
                         </div>
 
-                        {/* Panel content */}
                         <div className="sb2-panel-content">
                             {buildSectionContent()}
                         </div>
 
-                        {/* Panel footer */}
                         <div className="sb2-panel-footer">
                             <span className="text-[10px] text-white/20">
                                 v.{import.meta.env.VITE_VERSION}
@@ -240,7 +258,6 @@ export default SidebarV2;
 
 // ─── STYLES ───
 const sidebarStyles = `
-/* Container */
 .sb2-container {
     position: fixed;
     top: 0;
@@ -250,15 +267,15 @@ const sidebarStyles = `
     z-index: 100;
 }
 
-/* ─── Rail (barra de ícones) ─── */
+/* ─── Rail ─── */
 .sb2-rail {
-    width: 64px;
+    width: 48px;
     height: 100vh;
     background: #000;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 12px 0;
+    padding: 10px 0;
     border-right: 1px solid rgba(255,255,255,0.06);
     z-index: 101;
     flex-shrink: 0;
@@ -268,10 +285,10 @@ const sidebarStyles = `
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    margin-bottom: 12px;
-    border-radius: 10px;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 8px;
+    border-radius: 8px;
     transition: background 0.2s;
 }
 .sb2-logo:hover {
@@ -290,39 +307,30 @@ const sidebarStyles = `
 
 .sb2-rail-btn {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
-    width: 52px;
-    height: 52px;
+    width: 36px;
+    height: 36px;
     border: none;
     background: transparent;
     color: #fff;
     cursor: pointer;
-    border-radius: 10px;
-    transition: all 0.2s ease;
+    border-radius: 8px;
+    transition: all 0.15s ease;
     padding: 0;
 }
 .sb2-rail-btn:hover {
     background: rgba(255,255,255,0.06);
-    color: #fff;
 }
 .sb2-rail-btn-active {
-    background: rgba(255,255,255,0.08);
-    color: #fff;
+    background: rgba(255,255,255,0.1);
 }
 
-.sb2-rail-label {
-    font-size: 9px;
-    font-weight: 500;
-    line-height: 1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 50px;
-    text-align: center;
-    color: #fff;
+.sb2-rail-divider {
+    width: 24px;
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+    margin: 4px 0;
 }
 
 .sb2-rail-bottom {
@@ -337,48 +345,46 @@ const sidebarStyles = `
 }
 
 .sb2-rail-avatar {
-    height: auto;
-    padding: 6px 0;
+    height: 36px;
 }
 
-/* ─── Panel (painel expandido) ─── */
+/* ─── Panel ─── */
 .sb2-panel {
     width: 0;
     height: 100vh;
     background: #000;
     overflow: hidden;
-    transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     border-right: 1px solid rgba(255,255,255,0.06);
 }
 .sb2-panel-open {
-    width: 220px;
+    width: 216px;
 }
 
 .sb2-panel-inner {
-    width: 220px;
+    width: 216px;
     height: 100%;
     display: flex;
     flex-direction: column;
 }
 
-.sb2-panel-fixed {
-    padding: 8px 0 4px;
+.sb2-panel-header {
+    padding: 12px 16px 10px;
     border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 
-.sb2-panel-header {
-    padding: 16px 16px 12px;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    min-height: 52px;
-    display: flex;
-    align-items: center;
+.sb2-panel-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.01em;
 }
 
 .sb2-panel-content {
     flex: 1;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 8px 0;
+    padding: 6px 0;
     scrollbar-width: none;
 }
 .sb2-panel-content::-webkit-scrollbar {
@@ -392,7 +398,7 @@ const sidebarStyles = `
 
 /* ─── Group titles ─── */
 .sb2-group-title {
-    padding: 12px 16px 4px;
+    padding: 14px 16px 4px;
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.05em;
@@ -406,9 +412,9 @@ const sidebarStyles = `
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 16px;
-    margin: 1px 8px;
-    border-radius: 8px;
+    padding: 7px 14px;
+    margin: 1px 6px;
+    border-radius: 6px;
     cursor: pointer;
     transition: all 0.15s ease;
     color: #fff;
@@ -416,25 +422,23 @@ const sidebarStyles = `
 }
 .sb2-menu-item:hover {
     background: rgba(255,255,255,0.06);
-    color: #fff;
 }
 .sb2-menu-item-active {
-    background: rgba(255,255,255,0.08);
-    color: #fff;
+    background: rgba(255,255,255,0.1);
 }
 
 .sb2-menu-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     flex-shrink: 0;
 }
 
 .sb2-menu-label {
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 400;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

@@ -26,7 +26,47 @@
 }
 
 .main-content {
+    width: 100%;
+    margin: auto;
+    padding: 20px;
+    border-radius: 20px 0 0 !important;
     background: #141414 !important;
+    border: 1px solid #424242;
+    height: calc(100vh - 15px);
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.main-content::-webkit-scrollbar {
+    display: none;
+}
+
+.sidebar-desktop {
+    display: block;
+}
+
+.mobile-header {
+    display: none;
+}
+
+.ant-menu-dark {
+    background: #000 !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected {
+    background: #141414 !important;
+    border-radius: 6px;
+}
+
+.ant-menu-dark .ant-menu-item {
+    color: #959595;
+    border-radius: 6px;
+    margin: 2px 8px;
+}
+
+.ant-menu-dark .ant-menu-item:hover {
+    color: #fff !important;
 }
 
 .ant-layout-header,
