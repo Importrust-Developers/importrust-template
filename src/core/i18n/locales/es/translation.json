@@ -1,0 +1,48 @@
+{
+  "common": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "loading": "Cargando...",
+    "error": "Ocurrió un error",
+    "success": "Éxito",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "export": "Exportar",
+    "back": "Volver",
+    "next": "Siguiente",
+    "yes": "Sí",
+    "no": "No"
+  },
+  "menu": {
+    "painel": "Panel"
+  },
+  "login": {
+    "login": "LOGIN",
+    "bemVindo": "Bienvenido de nuevo",
+    "username": "Usuario",
+    "password": "Contraseña",
+    "submit": "Entrar",
+    "login_sucesso": "Inicio de sesión exitoso"
+  },
+  "loginAlert": {
+    "username": "Introduzca su usuario",
+    "password": "Introduzca su contraseña"
+  },
+  "logout": "Salir",
+  "partilhar_form": {
+    "partilhar": "Compartir código",
+    "sucesso_copiar": "¡Código copiado!",
+    "erro_copiar": "Error al copiar",
+    "erro_partilhar_form": "Sin código de referral"
+  },
+  "simulador_poupanca": {
+    "titulo": "Simulador de Ahorro",
+    "descricao": "Compare el precio europeo con el precio portugués y vea cuánto ahorra.",
+    "preco_europeu": "Precio Europeo",
+    "preco_portugues": "Precio Portugués",
+    "poupanca": "Ahorro",
+    "calcular": "Calcular Ahorro",
+    "campo_obrigatorio": "Este campo es obligatorio"
+  }
+}

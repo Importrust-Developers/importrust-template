@@ -1,0 +1,134 @@
+:root {
+  --color-primary: #121212;
+  --color-secondary: #ffffff;
+  --color-tercerira: #575757;
+  --color-quarta: #3D3D3D
+}
+
+* {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.ant-layout {
+  background: var(--color-primary);
+}
+
+.express-class .ant-form-item {
+  margin: 0px !important;
+}
+
+.ant-switch.ant-switch-checked {
+  background: #52c41a !important;
+}
+
+.ant-form-vertical .ant-form-item-label {
+  padding-bottom: 2px !important;
+}
+
+.ant-menu-inline .ant-menu-item {
+  height: 30px !important;
+}
+
+/* Remove box-shadow de todos os form elements focados */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-affix-wrapper-focused,
+.ant-input-affix-wrapper:focus,
+.ant-input-number,
+.ant-input-number-focused,
+.ant-select-focused .ant-select-selector,
+.ant-picker-focused,
+.ant-picker:focus,
+.ant-input-number-affix-wrapper-focused {
+  box-shadow: none !important;
+}
+
+.ant-input {
+  border-radius: 0.25rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.ant-input-number-group .ant-input-number-group-addon {
+  color: #fff !important;
+}
+
+.ant-spin {
+  color: var(--color-secondary);
+}
+
+/* ============================================
+   RESPONSIVE BASE STYLES
+   ============================================ */
+
+/* Header mobile */
+.header-main {
+  background: #141414 !important;
+  border-bottom: 1px solid #2b2b2b;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+/* Mobile sidebar drawer */
+.mobile-sidebar-drawer .ant-drawer-content {
+  background: #141414 !important;
+}
+
+@media (max-width: 1023px) {
+  /* Prevent iOS zoom on input focus */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  .card {
+    padding: 12px !important;
+  }
+
+  .main-content {
+    padding: 8px !important;
+  }
+
+  .ant-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ant-modal {
+    max-width: calc(100vw - 16px) !important;
+    margin: 8px auto !important;
+  }
+
+  .ant-modal .ant-modal-content {
+    border-radius: 8px;
+  }
+
+  .ant-drawer-content-wrapper {
+    max-width: 85vw !important;
+  }
+
+  .ant-btn {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: 10px !important;
+  }
+
+  .main-content {
+    padding: 4px !important;
+  }
+
+  .ant-modal {
+    max-width: 100vw !important;
+    margin: 0 !important;
+    top: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ant-modal .ant-modal-content {
+    border-radius: 0;
+    min-height: 100vh;
+  }
+}

@@ -1,0 +1,101 @@
+:root {
+    --dark-primary: #27272a;
+    --dark-secondary: #ffffff;
+    --dark-tercerira: #000000;
+}
+
+.site-layout {
+    background: var(--dark-tercerira);
+    border-radius: 5px;
+}
+
+.card-sidebar {
+    background: #000 !important;
+    color: var(--dark-secondary);
+}
+
+.card-main {
+    background: var(--dark-tercerira);
+    color: var(--dark-secondary);
+    padding: 0px 15px;
+}
+
+.ant-layout {
+    background: #000 !important;
+    padding: 0px;
+}
+
+.main-content {
+    background: #141414 !important;
+}
+
+.ant-layout-header,
+.ant-layout .ant-layout-sider {
+    background: #27272A;
+}
+
+.sidebar .ant-menu-dark,
+.ant-menu-sub.ant-menu-inline {
+    background: #000 !important;
+    font-weight: 500;
+}
+
+.ant-menu-item-selected {
+    background: var(--dark-tercerira) !important;
+}
+
+.ant-btn-primary:hover {
+    background: var(--dark-primary) !important;
+    color: var(--dark-secondary);
+}
+
+.sidebar-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* RangePicker dark mode */
+.dark-range-picker {
+    background: #141414 !important;
+    border-color: #303030 !important;
+}
+
+.dark-range-picker .ant-picker-input > input {
+    color: #f3f4f6 !important;
+}
+
+.dark-range-picker .ant-picker-input > input::placeholder {
+    color: #3f4652 !important;
+}
+
+.dark-range-picker .ant-picker-separator,
+.dark-range-picker .ant-picker-suffix {
+    color: #555 !important;
+}
+
+.dark-range-picker .ant-picker-active-bar {
+    background: #555 !important;
+}
+
+/* Expand icon na tabela - visível em dark mode */
+.ant-table-row-expand-icon {
+    background: transparent !important;
+    border-color: #303030 !important;
+    color: #fff !important;
+}
+
+.ant-table-row-expand-icon::before,
+.ant-table-row-expand-icon::after {
+    background: #fff !important;
+}
+
+/* Select/Picker arrows e icons em dark mode */
+.ant-select-arrow,
+.ant-picker-suffix,
+.ant-select-clear {
+    color: #fff !important;
+}

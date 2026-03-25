@@ -1,0 +1,48 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "success": "Success",
+    "search": "Search",
+    "filter": "Filter",
+    "export": "Export",
+    "back": "Back",
+    "next": "Next",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "menu": {
+    "painel": "Dashboard"
+  },
+  "login": {
+    "login": "LOGIN",
+    "bemVindo": "Welcome back",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Sign in",
+    "login_sucesso": "Login successful"
+  },
+  "loginAlert": {
+    "username": "Please enter your username",
+    "password": "Please enter your password"
+  },
+  "logout": "Logout",
+  "partilhar_form": {
+    "partilhar": "Share code",
+    "sucesso_copiar": "Code copied!",
+    "erro_copiar": "Error copying",
+    "erro_partilhar_form": "No referral code"
+  },
+  "simulador_poupanca": {
+    "titulo": "Savings Simulator",
+    "descricao": "Compare the European price with the Portuguese price and see how much you save.",
+    "preco_europeu": "European Price",
+    "preco_portugues": "Portuguese Price",
+    "poupanca": "Savings",
+    "calcular": "Calculate Savings",
+    "campo_obrigatorio": "This field is required"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "common": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Apagar",
+    "loading": "A carregar...",
+    "error": "Ocorreu um erro",
+    "success": "Sucesso",
+    "search": "Pesquisar",
+    "filter": "Filtrar",
+    "export": "Exportar",
+    "back": "Voltar",
+    "next": "Seguinte",
+    "yes": "Sim",
+    "no": "Não"
+  },
+  "menu": {
+    "painel": "Painel"
+  },
+  "login": {
+    "login": "LOGIN",
+    "bemVindo": "Bem-vindo de volta",
+    "username": "Utilizador",
+    "password": "Palavra-passe",
+    "submit": "Entrar",
+    "login_sucesso": "Login efetuado com sucesso"
+  },
+  "loginAlert": {
+    "username": "Introduza o seu utilizador",
+    "password": "Introduza a sua palavra-passe"
+  },
+  "logout": "Sair",
+  "partilhar_form": {
+    "partilhar": "Partilhar código",
+    "sucesso_copiar": "Código copiado!",
+    "erro_copiar": "Erro ao copiar",
+    "erro_partilhar_form": "Sem código de referral"
+  },
+  "simulador_poupanca": {
+    "titulo": "Simulador de Poupança",
+    "descricao": "Compare o preço europeu com o preço português e veja quanto poupa.",
+    "preco_europeu": "Preço Europeu",
+    "preco_portugues": "Preço Português",
+    "poupanca": "Poupança",
+    "calcular": "Calcular Poupança",
+    "campo_obrigatorio": "Este campo é obrigatório"
+  }
+}

@@ -1,0 +1,193 @@
+/* ── Login Page Layout ── */
+.loginPage {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+}
+
+/* ── Left Panel — Typing Animation ── */
+.leftPanel {
+    flex: 3;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+}
+
+.leftPanel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at 20% 80%,
+            rgba(255, 255, 255, 0.03) 0%,
+            transparent 60%);
+    pointer-events: none;
+}
+
+.leftLogo {
+    position: relative;
+    z-index: 1;
+}
+
+.leftLogo img {
+    width: 160px;
+    height: auto;
+    object-fit: contain;
+}
+
+.typingArea {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+}
+
+.typingHighlight {
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease, filter 0.4s ease;
+}
+
+.fadeOut {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+}
+
+.fadeIn {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+.typingText {
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.2;
+    margin: 0;
+    display: inline;
+}
+
+.typingCursor {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 6px;
+    padding-top: 10px;
+    animation: cursorPulse 1.2s ease-in-out infinite;
+    align-content: flex-end;
+    top: 4px;
+}
+
+.typingCursor img {
+    width: 27px;
+    height: 27px;
+    filter: brightness(0) invert(1);
+    opacity: 0.7;
+}
+
+@keyframes cursorPulse {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.15;
+        transform: scale(0.85);
+    }
+}
+
+.leftFooter {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.leftFooter span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.25);
+}
+
+/* ── Right Side — Login Form Container ── */
+.rightInner {
+    width: 100%;
+    margin: auto;
+    padding: 20px;
+    border-radius: 20px 0 0 0;
+    background: #141414 !important;
+    border: 1px solid #424242;
+    height: calc(100vh - 15px);
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.loginCard {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.loginCard :global(.ant-form-item) {
+    margin-bottom: 0px !important;
+}
+
+.loginCard :global(input),
+.loginCard :global(input:-webkit-autofill),
+.loginCard :global(input:-webkit-autofill::first-line) {
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 14px !important;
+}
+
+.loginHeader {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.loginHeader span:first-child {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.loginHeader span:last-child {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* ── Mobile: hide left panel, full-screen login ── */
+@media (max-width: 1023px) {
+    .loginPage {
+        flex-direction: column;
+    }
+
+    .leftPanel {
+        display: none;
+    }
+}
